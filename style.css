@@ -1,0 +1,520 @@
+/*
+Theme Name: Sanctuary Church
+Author: Prime Bible Sanctuary
+Description: A premium church WordPress theme with modern design, Tailwind-powered templates, and Gutenberg starter content.
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: sanctuary-church
+Requires at least: 6.0
+Tested up to: 6.9
+Requires PHP: 7.4
+Tags: church, one-page, custom-menu, custom-logo, featured-images, block-styles, wide-blocks
+*/
+
+/* ==========================================================================
+   Skip to Content (Accessibility)
+   ========================================================================== */
+
+.skip-to-content {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.75rem 1.5rem;
+  background: #1c1917;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.875rem;
+  border-radius: 0 0 0.5rem 0.5rem;
+  transition: top 0.3s ease;
+  text-decoration: none;
+}
+
+.skip-to-content:focus {
+  top: 0;
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Custom Animations
+   ========================================================================== */
+
+.animate-fade-in-up {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-blob {
+  animation: blob 10s ease-in-out infinite;
+}
+
+@keyframes blob {
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(20px, -20px) scale(1.05);
+  }
+  66% {
+    transform: translate(-10px, 10px) scale(0.98);
+  }
+}
+
+/* Scroll-triggered reveal animation */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+[data-animate].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered children animation */
+[data-animate-stagger] > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+[data-animate-stagger].is-visible > *:nth-child(1) { transition-delay: 0ms; opacity: 1; transform: translateY(0); }
+[data-animate-stagger].is-visible > *:nth-child(2) { transition-delay: 100ms; opacity: 1; transform: translateY(0); }
+[data-animate-stagger].is-visible > *:nth-child(3) { transition-delay: 200ms; opacity: 1; transform: translateY(0); }
+[data-animate-stagger].is-visible > *:nth-child(4) { transition-delay: 300ms; opacity: 1; transform: translateY(0); }
+[data-animate-stagger].is-visible > *:nth-child(5) { transition-delay: 400ms; opacity: 1; transform: translateY(0); }
+[data-animate-stagger].is-visible > *:nth-child(6) { transition-delay: 500ms; opacity: 1; transform: translateY(0); }
+
+/* Pulse animation for live indicators */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
+
+#site-nav {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  background-color: transparent;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#site-nav.scrolled {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.06);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+/* Logo and nav colors — light on hero, dark on scroll */
+#site-nav .site-logo-box { border-color: #ffffff; }
+#site-nav .site-logo-letter,
+#site-nav .site-logo-text,
+#site-nav .nav-link,
+#site-nav .primary-menu > .menu-item > a,
+#site-nav .nav-toggle-icon { color: #ffffff; }
+
+#site-nav.scrolled .site-logo-box { border-color: #1c1917; }
+#site-nav.scrolled .site-logo-letter,
+#site-nav.scrolled .site-logo-text,
+#site-nav.scrolled .nav-link,
+#site-nav.scrolled .primary-menu > .menu-item > a,
+#site-nav.scrolled .nav-toggle-icon { color: #1c1917; }
+
+/* Active nav link indicator */
+#site-nav .primary-menu > .menu-item > a,
+#site-nav .mobile-primary-menu > .menu-item > a {
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.primary-menu,
+.mobile-primary-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#site-nav .mobile-primary-menu > .menu-item > a {
+  color: #ffffff;
+}
+
+#site-nav .nav-link,
+#site-nav .primary-menu > .menu-item > a {
+  position: relative;
+}
+
+#site-nav .nav-link::after,
+#site-nav .primary-menu > .menu-item > a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #f97316;
+  transition: width 0.3s ease, left 0.3s ease;
+  border-radius: 9999px;
+}
+
+#site-nav .nav-link:hover::after,
+#site-nav .primary-menu > .menu-item > a:hover::after,
+#site-nav .primary-menu > .current-menu-item > a::after,
+#site-nav .primary-menu > .current_page_item > a::after {
+  width: 100%;
+  left: 0;
+}
+
+/* ==========================================================================
+   Mobile Menu Overlay
+   ========================================================================== */
+
+#mobile-menu.hidden {
+  display: none;
+}
+
+#mobile-menu {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#mobile-menu.mobile-menu-open {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Focus Styles (Accessibility)
+   ========================================================================== */
+
+*:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Selection Colors
+   ========================================================================== */
+
+::selection {
+  background-color: #ffedd5;
+  color: #1c1917;
+}
+
+::-moz-selection {
+  background-color: #ffedd5;
+  color: #1c1917;
+}
+
+/* ==========================================================================
+   Smooth Scrolling
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Reduce animations for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-fade-in-up,
+  [data-animate] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   WordPress Block Overrides for Front Page
+   ========================================================================== */
+
+.home .site-main,
+.page-template-front-page .site-main {
+  width: 100%;
+  max-width: 100%;
+}
+
+.home .site-main .wp-block-group,
+.home .site-main .wp-block-classic,
+.home .site-main .wp-block-post-content,
+.home .site-main .entry-content,
+.home .site-main .is-layout-constrained,
+.page-template-front-page .site-main .wp-block-group,
+.page-template-front-page .site-main .wp-block-classic,
+.page-template-front-page .site-main .wp-block-post-content,
+.page-template-front-page .site-main .entry-content,
+.page-template-front-page .site-main .is-layout-constrained {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* ==========================================================================
+   Back to Top Button
+   ========================================================================== */
+
+#back-to-top {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* ==========================================================================
+   Loading Skeleton (for dynamic content)
+   ========================================================================== */
+
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f5f5f4 25%, #e7e5e4 50%, #f5f5f4 75%);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 0.5rem;
+}
+
+/* ==========================================================================
+   Pagination Styles
+   ========================================================================== */
+
+a.page-numbers,
+span.page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+a.page-numbers {
+  color: #57534e;
+  background: #f5f5f4;
+}
+
+a.page-numbers:hover {
+  color: #ea580c;
+  background: #ffedd5;
+}
+
+span.page-numbers.current {
+  background: #1c1917;
+  color: #ffffff;
+}
+
+span.page-numbers.dots {
+  color: #a8a29e;
+  background: transparent;
+}
+
+a.page-numbers.prev,
+a.page-numbers.next {
+  width: auto;
+  padding-inline: 1rem;
+}
+
+/* ==========================================================================
+   WordPress Comment Styles
+   ========================================================================== */
+
+.sanctuary-comments .comment-respond {
+  margin-top: 2rem;
+}
+
+.sanctuary-comments .comment-reply-title small {
+  font-size: 0.75rem;
+  font-weight: 400;
+  margin-left: 0.5rem;
+}
+
+.sanctuary-comments .comment-reply-title small a {
+  color: #f97316;
+}
+
+/* ==========================================================================
+   Utility — Icon Button
+   ========================================================================== */
+
+.icon-button {
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+  #site-nav,
+  #back-to-top,
+  #mobile-menu,
+  footer {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  a[href]::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.75em;
+    color: #666;
+  }
+}
+
+/* ==========================================================================
+   Sanctuary Page Content — the_content() wrapper
+   Ensures block-editor output inherits theme typography so staff
+   don't need to configure fonts/sizes/colours after inserting a pattern.
+   ========================================================================== */
+
+.sanctuary-page-content {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #1c1917;
+}
+
+/* Headings */
+.sanctuary-page-content h1,
+.sanctuary-page-content h2,
+.sanctuary-page-content h3,
+.sanctuary-page-content h4,
+.sanctuary-page-content h5,
+.sanctuary-page-content h6 {
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+}
+
+/* Paragraphs */
+.sanctuary-page-content p {
+  margin-bottom: 1.25rem;
+}
+
+/* Images */
+.sanctuary-page-content .wp-block-image img,
+.sanctuary-page-content .wp-block-cover__image-background {
+  border-radius: 0.75rem;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Section groups — full width */
+.sanctuary-page-content .wp-block-group[class*="py-"] {
+  width: 100%;
+}
+
+/* Columns — responsive flex */
+.sanctuary-page-content .wp-block-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+}
+.sanctuary-page-content .wp-block-column {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .sanctuary-page-content .wp-block-columns {
+    flex-direction: column;
+  }
+}
+
+/* Buttons */
+.sanctuary-page-content .wp-block-button__link {
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: opacity .2s ease, transform .2s ease;
+  display: inline-block;
+  padding: .75rem 1.75rem;
+}
+.sanctuary-page-content .wp-block-button__link:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Blockquotes */
+.sanctuary-page-content blockquote,
+.sanctuary-page-content .wp-block-quote {
+  border-left: 4px solid #fed7aa;
+  padding-left: 1.5rem;
+  margin: 2rem 0;
+  color: #44403c;
+  font-style: italic;
+  font-size: 1.125rem;
+}
+
+/* Lists */
+.sanctuary-page-content ul,
+.sanctuary-page-content ol {
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+.sanctuary-page-content li {
+  margin-bottom: .4rem;
+}
+
+/* Separator */
+.sanctuary-page-content .wp-block-separator {
+  border: none;
+  border-top: 1px solid #e7e5e4;
+  margin: 2.5rem 0;
+}
