@@ -1,21 +1,50 @@
-# Sanctuary Church Theme
+# Sanctuary Church WordPress Theme
 
-Sanctuary Church is a block-editor friendly WordPress theme for church websites. It creates starter pages and gives site owners visual controls for the details they are most likely to change.
+Sanctuary Church is a free WordPress theme from [PrimeBible.com](https://primebible.com) built to help churches create high quality websites with little technical experience and low cost.
 
-## Owner Editing Guide
+The goal is simple: give churches a modern, welcoming website foundation that can be installed in WordPress, edited visually, and launched without needing a developer for every text, image, service time, or ministry update.
 
-1. Go to **Appearance > Sanctuary Setup** for the in-dashboard checklist.
-2. Go to **Appearance > Customize > Sanctuary Church Settings** to edit:
-   - service times, address, phone, and contact email
-   - homepage countdown day and time
-   - header button label and URL
-   - social media links
-   - footer tagline and newsletter text
-   - optional Contact Form 7 form ID
-3. Go to **Pages** and edit page content visually with the WordPress block editor.
-4. Go to **Appearance > Menus** to reorder navigation links.
+## Who This Is For
 
-## Starter Pages
+- Churches that need a clean, modern website without starting from scratch.
+- Pastors, ministry leaders, volunteers, and admins who want to edit pages visually.
+- Church plants or small teams that need a free website theme with practical starter content.
+- Developers helping churches launch faster while still keeping the site easy for the church to maintain.
+
+## What The Theme Includes
+
+- A church-focused homepage design.
+- Starter pages for common church website needs.
+- WordPress block editor support for visual editing.
+- Customizer settings for service times, contact details, social links, buttons, and footer text.
+- Navigation menus for the header and footer.
+- Built-in Plan Your Visit and newsletter handling.
+- Responsive design for phones, tablets, and desktops.
+
+## Installation
+
+1. Download this repository as a ZIP file from GitHub.
+2. In WordPress, go to **Appearance > Themes**.
+3. Click **Add New**.
+4. Click **Upload Theme**.
+5. Upload the ZIP file.
+6. Click **Install Now**.
+7. Click **Activate**.
+
+After activation, go to **Appearance > Sanctuary Setup** for the in-dashboard setup checklist.
+
+## First-Time Setup
+
+1. Go to **Appearance > Customize > Sanctuary Church Settings**.
+2. Add your church's service times, address, phone number, and contact email.
+3. Set the homepage countdown day and time.
+4. Update the header button label and URL.
+5. Add your social media links.
+6. Update the footer tagline and newsletter text.
+7. Optionally add a Contact Form 7 form ID if your church uses Contact Form 7.
+8. Publish your changes.
+
+## Editing Pages
 
 The theme creates starter pages for:
 
@@ -26,12 +55,46 @@ The theme creates starter pages for:
 - Events
 - Plan Your Visit
 
-Each starter page is built from editable Gutenberg blocks or block patterns. Owners can edit text, images, headings, buttons, and layout sections without code.
+To edit a page:
+
+1. Go to **Pages** in the WordPress dashboard.
+2. Choose the page you want to update.
+3. Edit text, images, headings, buttons, and sections with the WordPress block editor.
+4. Click **Update** when finished.
+
+No code is required for normal page updates.
+
+## Menus
+
+To update navigation links:
+
+1. Go to **Appearance > Menus**.
+2. Choose the menu you want to edit.
+3. Add, remove, or reorder links.
+4. Save the menu.
+
+The theme supports a primary menu and footer menus.
 
 ## Forms
 
-The Plan Your Visit form emails submissions to the contact email set in the Customizer, or to the WordPress admin email if no custom contact email is set. The newsletter form emails the same address with the new subscriber email so the church can add the person to their preferred mailing list.
+The Plan Your Visit form emails submissions to the contact email set in the Customizer. If no custom contact email is set, it uses the WordPress admin email.
+
+The newsletter form emails the same address with the new subscriber email so the church can add the person to its preferred mailing list.
+
+## Recommended WordPress Setup
+
+- WordPress 6.0 or newer.
+- PHP 7.4 or newer.
+- A secure hosting account with HTTPS enabled.
+- Regular WordPress, theme, and plugin updates.
+- A backup plugin or hosting backup plan before making major site changes.
+
+## License
+
+This theme is free software licensed under the GNU General Public License v2 or later.
+
+Churches may use, modify, and share it under the terms of that license.
 
 ## Developer Notes
 
-The theme currently loads Tailwind and Lucide from CDNs to keep handoff simple. If the site needs a stricter production asset policy, replace those CDNs with locally built assets before deployment.
+The theme currently loads Tailwind and Lucide from CDNs to keep installation and handoff simple. If a site needs a stricter production asset policy, replace those CDNs with locally built assets before deployment.
