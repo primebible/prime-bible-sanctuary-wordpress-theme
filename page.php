@@ -30,11 +30,7 @@ get_header();
           while (have_posts()) {
               the_post();
               ?>
-              <article class="prose prose-stone prose-lg max-w-none
-                prose-headings:font-serif prose-headings:text-stone-900
-                prose-a:text-orange-600 prose-a:no-underline hover:prose-a:text-orange-700
-                prose-blockquote:border-l-orange-300 prose-blockquote:text-stone-600
-                prose-img:rounded-xl prose-img:shadow-lg">
+              <article id="post-<?php the_ID(); ?>" <?php post_class('prose prose-stone prose-lg max-w-none prose-headings:font-serif prose-headings:text-stone-900 prose-a:text-orange-600 prose-a:no-underline hover:prose-a:text-orange-700 prose-blockquote:border-l-orange-300 prose-blockquote:text-stone-600 prose-img:rounded-xl prose-img:shadow-lg'); ?>>
                 <?php the_content(); ?>
               </article>
               <?php

@@ -12,10 +12,14 @@ get_header();
     if (have_posts()) {
         while (have_posts()) {
             the_post();
-            echo '<article class="prose max-w-none">';
-            the_title('<h1 class="font-serif text-3xl mb-4">', '</h1>');
-            the_content();
-            echo '</article>';
+            ?>
+            <article id="post-<?php the_ID(); ?>" <?php post_class('prose max-w-none'); ?>>
+              <?php
+              the_title('<h1 class="font-serif text-3xl mb-4">', '</h1>');
+              the_content();
+              ?>
+            </article>
+            <?php
         }
     } else {
         echo '<p>No content found.</p>';

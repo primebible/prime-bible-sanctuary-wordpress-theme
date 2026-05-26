@@ -54,6 +54,12 @@ document.addEventListener('DOMContentLoaded', function () {
     mobileToggle.setAttribute('aria-label', 'Toggle mobile menu');
     mobileMenu.setAttribute('aria-hidden', 'true');
 
+    function getFocusable() {
+      return Array.prototype.slice.call(
+        mobileMenu.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])')
+      );
+    }
+
     function openMobileMenu() {
       mobileMenu.classList.remove('hidden');
       mobileMenu.classList.add('mobile-menu-open');
@@ -64,12 +70,12 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       mobileToggle.setAttribute('aria-expanded', 'true');
       mobileMenu.setAttribute('aria-hidden', 'false');
-      // Focus trap - focus first link
-      var firstLink = mobileMenu.querySelector('a, button');
-      if (firstLink) firstLink.focus();
+      // Focus first interactive item
+      var focusable = getFocusable();
+      if (focusable.length) focusable[0].focus();
     }
 
-    function closeMobileMenu() {
+    function closeMobileMenu(restoreFocus) {
       mobileMenu.classList.add('hidden');
       mobileMenu.classList.remove('mobile-menu-open');
       document.body.style.overflow = '';
@@ -79,12 +85,13 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       mobileToggle.setAttribute('aria-expanded', 'false');
       mobileMenu.setAttribute('aria-hidden', 'true');
+      if (restoreFocus) mobileToggle.focus();
     }
 
     mobileToggle.addEventListener('click', function () {
       var isOpen = !mobileMenu.classList.contains('hidden');
       if (isOpen) {
-        closeMobileMenu();
+        closeMobileMenu(true);
       } else {
         openMobileMenu();
       }
@@ -94,22 +101,36 @@ document.addEventListener('DOMContentLoaded', function () {
     var mobileLinks = mobileMenu.querySelectorAll('a, button');
     mobileLinks.forEach(function (link) {
       link.addEventListener('click', function () {
-        closeMobileMenu();
+        closeMobileMenu(false);
       });
     });
 
-    // Close mobile menu on Escape key
+    // Keyboard handling: Escape closes; Tab cycles within the menu (basic focus trap)
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
-        closeMobileMenu();
-        mobileToggle.focus();
+      if (mobileMenu.classList.contains('hidden')) return;
+      if (e.key === 'Escape') {
+        closeMobileMenu(true);
+        return;
+      }
+      if (e.key === 'Tab') {
+        var focusable = getFocusable();
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
 
     // Close mobile menu on resize to desktop
     window.addEventListener('resize', function () {
       if (window.innerWidth >= 768 && !mobileMenu.classList.contains('hidden')) {
-        closeMobileMenu();
+        closeMobileMenu(false);
       }
     });
   }

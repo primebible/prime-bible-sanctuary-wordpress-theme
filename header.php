@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
 <?php
 $description = get_bloginfo('description', 'display');
 if (is_singular() && has_excerpt()) {
-    $description = strip_tags(get_the_excerpt());
+    $description = wp_strip_all_tags(get_the_excerpt());
 }
 ?>
 <meta name="description" content="<?php echo esc_attr($description); ?>" />

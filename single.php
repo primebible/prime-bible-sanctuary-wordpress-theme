@@ -52,12 +52,7 @@ get_header();
   <!-- Post Content -->
   <section class="py-16 px-6">
     <div class="max-w-3xl mx-auto">
-      <article class="prose prose-stone prose-lg max-w-none
-        prose-headings:font-serif prose-headings:text-stone-900
-        prose-a:text-orange-600 prose-a:no-underline hover:prose-a:text-orange-700
-        prose-blockquote:border-l-orange-300 prose-blockquote:text-stone-600
-        prose-img:rounded-xl prose-img:shadow-lg
-        prose-hr:border-stone-200">
+      <article id="post-<?php the_ID(); ?>" <?php post_class('prose prose-stone prose-lg max-w-none prose-headings:font-serif prose-headings:text-stone-900 prose-a:text-orange-600 prose-a:no-underline hover:prose-a:text-orange-700 prose-blockquote:border-l-orange-300 prose-blockquote:text-stone-600 prose-img:rounded-xl prose-img:shadow-lg prose-hr:border-stone-200'); ?>>
         <?php the_content(); ?>
       </article>
 

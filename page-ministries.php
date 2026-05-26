@@ -48,12 +48,4 @@ $hero_img     = get_the_post_thumbnail_url(get_the_ID(), 'full') ?: 'https://ima
 
 </main>
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  if (window.lucide && typeof window.lucide.createIcons === 'function') {
-    window.lucide.createIcons();
-  }
-});
-</script>
-
 <?php get_footer();

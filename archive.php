@@ -43,7 +43,7 @@ get_header();
     <?php if (have_posts()) : ?>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         <?php while (have_posts()) : the_post(); ?>
-          <article class="group bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-orange-200 transition-all">
+          <article id="post-<?php the_ID(); ?>" <?php post_class('group bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-orange-200 transition-all'); ?>>
             <!-- Thumbnail -->
             <a href="<?php the_permalink(); ?>" class="block relative aspect-video bg-stone-100 overflow-hidden">
               <?php if (has_post_thumbnail()) : ?>
@@ -120,14 +120,6 @@ get_header();
   </section>
 
 </main>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  if (window.lucide && typeof window.lucide.createIcons === 'function') {
-    window.lucide.createIcons();
-  }
-});
-</script>
 
 <?php
 get_footer();

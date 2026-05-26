@@ -24,6 +24,42 @@ function sanctuary_church_theme_setup() {
     add_theme_support('editor-styles');
     add_editor_style('editor-style.css');
 
+    add_theme_support(
+        'html5',
+        array(
+            'search-form',
+            'comment-form',
+            'comment-list',
+            'gallery',
+            'caption',
+            'style',
+            'script',
+            'navigation-widgets',
+        )
+    );
+
+    add_theme_support(
+        'custom-header',
+        array(
+            'default-image'      => '',
+            'width'              => 1920,
+            'height'             => 600,
+            'flex-width'         => true,
+            'flex-height'        => true,
+            'header-text'        => false,
+            'uploads'            => true,
+            'video'              => false,
+        )
+    );
+
+    add_theme_support(
+        'custom-background',
+        array(
+            'default-color' => 'fafaf9',
+            'default-image' => '',
+        )
+    );
+
     register_nav_menus(
         array(
             'primary'           => __('Primary Menu', 'sanctuary-church'),
@@ -33,6 +69,37 @@ function sanctuary_church_theme_setup() {
     );
 }
 add_action('after_setup_theme', 'sanctuary_church_theme_setup');
+
+function sanctuary_church_register_block_styles() {
+    if (!function_exists('register_block_style')) {
+        return;
+    }
+
+    register_block_style(
+        'core/quote',
+        array(
+            'name'  => 'sanctuary-accent',
+            'label' => __('Sanctuary Accent', 'sanctuary-church'),
+        )
+    );
+
+    register_block_style(
+        'core/button',
+        array(
+            'name'  => 'sanctuary-pill',
+            'label' => __('Sanctuary Pill', 'sanctuary-church'),
+        )
+    );
+
+    register_block_style(
+        'core/group',
+        array(
+            'name'  => 'sanctuary-card',
+            'label' => __('Sanctuary Card', 'sanctuary-church'),
+        )
+    );
+}
+add_action('init', 'sanctuary_church_register_block_styles');
 
 function sanctuary_church_enqueue_assets() {
     // Main stylesheet (also holds theme header)
@@ -77,6 +144,10 @@ function sanctuary_church_enqueue_assets() {
             'nextService' => sanctuary_church_get_next_service_config(),
         )
     );
+
+    if (is_singular() && comments_open() && get_option('thread_comments')) {
+        wp_enqueue_script('comment-reply');
+    }
 }
 add_action('wp_enqueue_scripts', 'sanctuary_church_enqueue_assets');
 // Enqueue Tailwind CSS for the block editor
@@ -141,7 +212,9 @@ function sanctuary_church_get_sermons_url() {
 function sanctuary_church_get_header_cta_url() {
     $custom_url = get_theme_mod('sanctuary_church_header_cta_url', '');
 
-    return $custom_url ? esc_url($custom_url) : sanctuary_church_get_plan_visit_url();
+    // Return the raw URL — templates wrap output with esc_url(). Escaping here
+    // would double-encode entities in any URL that survives both passes.
+    return $custom_url ? $custom_url : sanctuary_church_get_plan_visit_url();
 }
 
 function sanctuary_church_get_next_service_config() {
@@ -597,7 +670,16 @@ function sanctuary_church_comment_callback($comment, $args, $depth) {
             <div class="flex-grow">
                 <div class="flex items-center gap-2 mb-2">
                     <span class="font-bold text-stone-900 text-sm"><?php echo esc_html(get_comment_author()); ?></span>
-                    <span class="text-xs text-stone-400"><?php echo get_comment_date() . ' at ' . get_comment_time(); ?></span>
+                    <span class="text-xs text-stone-400">
+                        <?php
+                        printf(
+                            /* translators: 1: comment date, 2: comment time */
+                            esc_html__('%1$s at %2$s', 'sanctuary-church'),
+                            esc_html(get_comment_date()),
+                            esc_html(get_comment_time())
+                        );
+                        ?>
+                    </span>
                 </div>
                 <?php if ('0' == $comment->comment_approved) : ?>
                     <p class="text-orange-600 text-sm italic mb-2"><?php esc_html_e('Your comment is awaiting moderation.', 'sanctuary-church'); ?></p>
@@ -999,6 +1081,13 @@ function sanctuary_church_handle_newsletter_signup() {
     $status  = 'error';
     $nonce   = isset($_POST['sanctuary_newsletter_nonce']) ? sanitize_text_field(wp_unslash($_POST['sanctuary_newsletter_nonce'])) : '';
     $email   = isset($_POST['newsletter_email']) ? sanitize_email(wp_unslash($_POST['newsletter_email'])) : '';
+    $honeypot = isset($_POST['newsletter_website']) ? trim((string) wp_unslash($_POST['newsletter_website'])) : '';
+
+    // Honeypot trip: silently report success so bots can't tell.
+    if ('' !== $honeypot) {
+        wp_safe_redirect(add_query_arg('newsletter_signup', 'success', $referer));
+        exit;
+    }
 
     if (wp_verify_nonce($nonce, 'sanctuary_newsletter_signup') && is_email($email)) {
         $admin_email = sanitize_email(get_theme_mod('sanctuary_church_email', ''));

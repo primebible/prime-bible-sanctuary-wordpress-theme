@@ -60,12 +60,4 @@ $hero_excerpt = get_the_excerpt() ?: __('Visiting a new church can be intimidati
 
 </main>
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  if (window.lucide && typeof window.lucide.createIcons === 'function') {
-    window.lucide.createIcons();
-  }
-});
-</script>
-
 <?php get_footer();

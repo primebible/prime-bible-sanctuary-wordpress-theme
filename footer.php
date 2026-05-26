@@ -109,8 +109,12 @@ if (!defined('ABSPATH')) {
       <form id="newsletter-form" class="space-y-3" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
         <input type="hidden" name="action" value="sanctuary_newsletter_signup" />
         <?php wp_nonce_field('sanctuary_newsletter_signup', 'sanctuary_newsletter_nonce'); ?>
+        <div class="hidden sr-only screen-reader-text" aria-hidden="true">
+          <label for="newsletter-website"><?php esc_html_e('Website', 'sanctuary-church'); ?></label>
+          <input type="text" id="newsletter-website" name="newsletter_website" tabindex="-1" autocomplete="off" value="" />
+        </div>
         <div class="flex gap-2">
-          <label for="newsletter-email" class="sr-only"><?php esc_html_e('Email Address', 'sanctuary-church'); ?></label>
+          <label for="newsletter-email" class="sr-only screen-reader-text"><?php esc_html_e('Email Address', 'sanctuary-church'); ?></label>
           <input
             id="newsletter-email"
             name="newsletter_email"
