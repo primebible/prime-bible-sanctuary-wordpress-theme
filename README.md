@@ -1,8 +1,32 @@
 # Sanctuary Church WordPress Theme
 
+> A free, modern WordPress theme that helps churches launch a clean, welcoming website — no developer required.
+
+[![License: GPL v2+](https://img.shields.io/badge/License-GPLv2%2B-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
+![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-21759B?logo=wordpress&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&logoColor=white)
+![Responsive](https://img.shields.io/badge/Design-Responsive-success)
+![Price](https://img.shields.io/badge/Price-Free-brightgreen)
+
 Sanctuary Church is a free WordPress theme from [PrimeBible.com](https://primebible.com) built to help churches create high quality websites with little technical experience and low cost.
 
 The goal is simple: give churches a modern, welcoming website foundation that can be installed in WordPress, edited visually, and launched without needing a developer for every text, image, service time, or ministry update.
+
+**Why churches choose Sanctuary:** it is free, fully responsive, editable with the standard WordPress block editor, and ships with practical starter pages and built-in Plan Your Visit and newsletter handling — so a small team can get a professional church website online fast.
+
+## Table of Contents
+
+- [Who This Is For](#who-this-is-for)
+- [What The Theme Includes](#what-the-theme-includes)
+- [Installation](#installation)
+- [First-Time Setup](#first-time-setup)
+- [Editing Pages](#editing-pages)
+- [Menus](#menus)
+- [Forms](#forms)
+- [Recommended WordPress Setup](#recommended-wordpress-setup)
+- [Support the Project](#support-the-project)
+- [License](#license)
+- [Developer Notes](#developer-notes)
 
 ## Who This Is For
 
@@ -88,6 +112,17 @@ The newsletter form emails the same address with the new subscriber email so the
 - A secure hosting account with HTTPS enabled.
 - Regular WordPress, theme, and plugin updates.
 - A backup plugin or hosting backup plan before making major site changes.
+
+## Support the Project
+
+If Sanctuary Church helps your ministry, here are a few ways to help others find it:
+
+- Star this repository to boost its visibility.
+- Share it with other churches, pastors, and ministry volunteers.
+- Open an [issue](../../issues) to report a bug or request a feature.
+- Submit a pull request to contribute improvements.
+
+Learn more at [PrimeBible.com](https://primebible.com).
 
 ## License
 
